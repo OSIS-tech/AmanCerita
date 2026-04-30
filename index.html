@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmanCerita - Platform Konselor Sebaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        accent: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        surface: {
+                            light: '#f8fafc',
+                            dark: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        h1, h2, h3, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        :root {
+            --bg: #f8fafc;
+            --fg: #0f172a;
+            --muted: #64748b;
+            --accent: #0d9488;
+            --accent-light: #14b8a6;
+            --card: rgba(255, 255, 255, 0.7);
+            --border: rgba(15, 118, 110, 0.1);
+            --glass: rgba(255, 255, 255, 0.25);
+        }
+
+        .dark {
+            --bg: #0f172a;
+            --fg: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #2dd4bf;
+            --accent-light: #5eead4;
+            --card: rgba(30, 41, 59, 0.7);
+            --border: rgba(45, 212, 191, 0.1);
+            --glass: rgba(30, 41, 59, 0.6);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .bg-gradient-animated {
+            background: linear-gradient(135deg, 
+                #0f766e 0%, 
+                #115e59 25%, 
+                #0c4a6e 50%, 
+                #0f766e 75%, 
+                #115e59 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+            top: -100px;
+            right: -100px;
+            animation: float1 20s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #0d9488, #0369a1);
+            bottom: -50px;
+            left: -50px;
+            animation: float2 25s ease-in-out infinite;
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #2dd4bf, #38bdf8);
+            top: 50%;
+            left: 50%;
+            animation: float3 18s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-50px, 50px) rotate(120deg); }
+            66% { transform: translate(30px, -30px) rotate(240deg); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(40px, -40px) rotate(-120deg); }
+            66% { transform: translate(-30px, 30px) rotate(-240deg); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 0.5s ease-out forwards;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+
+        /* Chat Bubbles */
+        .chat-bubble-user {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            border-radius: 20px 20px 4px 20px;
+        }
+
+        .chat-bubble-ai {
+            background: var(--card);
+            border-radius: 20px 20px 20px 4px;
+        }
+
+        .dark .chat-bubble-ai {
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        /* Status Pills */
+        .status-pending {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        .status-processing {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, #34d399, #10b981);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* Input Focus */
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        /* Button Hover Effects */
+        .btn-primary {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(13, 148, 136, 0.3);
+        }
+
+        /* Card Hover */
+        .story-card {
+            transition: all 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Typing Animation */
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        /* Page Transitions */
+        .page {
+            opacity: 0;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .orb { display: none; }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 640px) {
+            .orb-1, .orb-2, .orb-3 {
+                opacity: 0.2;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Background Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- App Container -->
+    <div id="app" class="relative z-10 min-h-screen">
+        
+        <!-- Login/Register Page -->
+        <div id="auth-page" class="page active min-h-screen flex items-center justify-center p-4">
+            <div class="w-full max-w-md">
+                <!-- Logo -->
+                <div class="text-center mb-8 animate-fade-in-up opacity-0">
+                    <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-500 to-accent-600 mb-4 shadow-2xl">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="font-display text-3xl font-bold text-primary-800 dark:text-white">AmanCerita</h1>
+                    <p class="text-muted mt-2 text-sm">Ruang aman untuk berbagi cerita</p>
+                </div>
+
+                <!-- Auth Card -->
+                <div class="glass-card rounded-3xl p-8 shadow-xl animate-fade-in-up opacity-0 stagger-1">
+                    <!-- Tabs -->
+                    <div class="flex mb-6 bg-gray-100 dark:bg-gray-800 rounded-xl p-1">
+                        <button id="login-tab" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all bg-white dark:bg-gray-700 text-primary-700 dark:text-white shadow-sm">
+                            Masuk
+                        </button>
+                        <button id="register-tab" onclick="switchAuthTab('register')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all text-gray-500 dark:text-gray-400">
+                            Daftar
+                        </button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="login-email" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 focus:border-primary-500 transition-all"
+                                placeholder="nama@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Password</label>
+                            <input type="password" id="login-password" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 focus:border-primary-500 transition-all"
+                                placeholder="Masukkan password">
+                        </div>
+                        <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-white font-semibold mt-6">
+                            Masuk
+                        </button>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Nama Lengkap</label>
+                            <input type="text" id="register-name" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 focus:border-primary-500 transition-all"
+                                placeholder="Nama kamu">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="register-email" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 focus:border-primary-500 transition-all"
+                                placeholder="nama@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Password</label>
+                            <input type="password" id="register-password" required minlength="6"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 focus:border-primary-500 transition-all"
+                                placeholder="Minimal 6 karakter">
+                        </div>
+                        <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-white font-semibold mt-6">
+                            Daftar Sekarang
+                        </button>
+                    </form>
+
+                    <p id="auth-error" class="text-red-500 text-sm mt-4 text-center hidden"></p>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <div class="flex justify-center mt-6 animate-fade-in-up opacity-0 stagger-2">
+                    <button onclick="toggleDarkMode()" class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 transition-colors">
+                        <svg id="dark-icon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <svg id="light-icon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                        <span>Ganti tema</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Dashboard -->
+        <div id="user-dashboard" class="page min-h-screen">
+            <!-- Header -->
+            <header class="glass sticky top-0 z-50 px-4 py-3">
+                <div class="max-w-6xl mx-auto flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-600 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-lg text-primary-800 dark:text-white">AmanCerita</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <svg class="w-5 h-5 text-gray-600 dark:text-gray-300 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <svg class="w-5 h-5 text-gray-600 dark:text-gray-300 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="handleLogout()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm font-medium hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            </svg>
+                            <span class="hidden sm:inline">Keluar</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-6xl mx-auto px-4 py-8">
+                <!-- Welcome Section -->
+                <section class="mb-8 animate-fade-in-up opacity-0">
+                    <h1 class="font-display text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                        Selamat datang, <span id="user-name-display"></span>
+                    </h1>
+                    <p class="text-gray-600 dark:text-gray-400">Ruang aman untukmu berbagi cerita. Kami di sini untuk mendengarkan.</p>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                    <button onclick="showNewStoryForm()" class="glass-card story-card p-6 rounded-2xl text-left group animate-fade-in-up opacity-0 stagger-1">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-1">Tulis Cerita</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Bagikan cerita atau curhatanmu</p>
+                    </button>
+
+                    <div class="glass-card story-card p-6 rounded-2xl animate-fade-in-up opacity-0 stagger-2">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-1">Cerita Selesai</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400"><span id="completed-count">0</span> cerita sudah dijawab</p>
+                    </div>
+
+                    <div class="glass-card story-card p-6 rounded-2xl sm:col-span-2 lg:col-span-1 animate-fade-in-up opacity-0 stagger-3">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-1">Sedang Diproses</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400"><span id="processing-count">0</span> cerita dalam proses</p>
+                    </div>
+                </section>
+
+                <!-- Stories List -->
+                <section>
+      <h2 class="font-display text-xl font-bold text-gray-900 dark:text-white mb-4 animate-fade-in-up opacity-0 stagger-4">Cerita Kamu</h2>
+                    <div id="stories-list" class="space-y-4 animate-fade-in-up opacity-0 stagger-5">
+                        <!-- Stories will be rendered here -->
+                    </div>
+                    <div id="no-stories" class="glass-card rounded-2xl p-8 text-center hidden">
+                        <div class="w-16 h-16 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-2">Belum ada cerita</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Klik "Tulis Cerita" untuk mulai berbagi</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- New Story Form -->
+        <div id="new-story-page" class="page min-h-screen">
+            <header class="glass sticky top-0 z-50 px-4 py-3">
+                <div class="max-w-3xl mx-auto flex items-center gap-4">
+                    <button onclick="goToDashboard()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </button>
+                    <h1 class="font-display font-bold text-lg text-gray-900 dark:text-white">Tulis Cerita Baru</h1>
+                </div>
+            </header>
+
+            <main class="max-w-3xl mx-auto px-4 py-8">
+                <form onsubmit="submitStory(event)" class="glass-card rounded-3xl p-6 sm:p-8 animate-fade-in-up opacity-0">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Judul Cerita</label>
+                            <input type="text" id="story-title" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 transition-all"
+                                placeholder="Berikan judul untuk ceritamu">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Kategori</label>
+                            <select id="story-category" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 transition-all">
+                                <option value="">Pilih kategori</option>
+                                <option value="sekolah">Sekolah</option>
+                                <option value="keluarga">Keluarga</option>
+                                <option value="pertemanan">Pertemanan</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+      <div>
+                            <label class="block text-sm font-medium mb-2">Ceritakan apa yang kamu rasakan</label>
+                            <textarea id="story-content" required rows="8"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 transition-all resize-none"
+                                placeholder="Tulis ceritamu di sini... Kamu aman untuk berbagi apapun."></textarea>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Ceritamu akan dijawab dengan penuh empati dan tanpa penghakiman.</p>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-white font-semibold">
+                            Kirim Cerita
+                        </button>
+                    </div>
+                </form>
+            </main>
+        </div>
+
+        <!-- Chat/Detail Page -->
+        <div id="chat-page" class="page min-h-screen flex flex-col">
+            <header class="glass sticky top-0 z-50 px-4 py-3">
+                <div class="max-w-3xl mx-auto flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <button onclick="goToDashboard()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                        </button>
+                        <div>
+                            <h1 id="chat-title" class="font-display font-bold text-gray-900 dark:text-white"></h1>
+                            <span id="chat-status" class="text-xs px-2 py-0.5 rounded-full text-white"></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto" id="chat-messages-container">
+                <div class="max-w-3xl mx-auto px-4 py-6">
+                    <div id="chat-messages" class="space-y-4">
+                        <!-- Messages will be rendered here -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- Reply Form (for user to continue conversation) -->
+            <div class="glass border-t border-gray-200 dark:border-gray-800 p-4">
+                <div class="max-w-3xl mx-auto">
+      <form onsubmit="sendReply(event)" class="flex gap-3">
+                        <input type="text" id="reply-input"
+                            class="flex-1 px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 transition-all"
+                            placeholder="Tulis balasan...">
+                        <button type="submit" class="btn-primary px-6 py-3 rounded-xl text-white font-medium">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" class="page min-h-screen">
+            <header class="glass sticky top-0 z-50 px-4 py-3">
+                <div class="max-w-7xl mx-auto flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-600 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display font-bold text-lg text-primary-800 dark:text-white">AmanCerita</span>
+                            <span class="ml-2 text-xs px-2 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300">Admin</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                            <svg class="w-5 h-5 text-gray-600 dark:text-gray-300 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <svg class="w-5 h-5 text-gray-600 dark:text-gray-300 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="handleLogout()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm font-medium hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                            </svg>
+                            Keluar
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-7xl mx-auto px-4 py-8">
+                <!-- Admin Stats -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="glass-card p-5 rounded-2xl animate-fade-in-up opacity-0">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Total Cerita</p>
+                        <p id="admin-total" class="font-display text-2xl font-bold text-gray-900 dark:text-white">0</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl animate-fade-in-up opacity-0 stagger-1">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Pending</p>
+                        <p id="admin-pending" class="font-display text-2xl font-bold text-amber-600">0</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl animate-fade-in-up opacity-0 stagger-2">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Diproses</p>
+                        <p id="admin-processing" class="font-display text-2xl font-bold text-blue-600">0</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl animate-fade-in-up opacity-0 stagger-3">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Selesai</p>
+                        <p id="admin-completed" class="font-display text-2xl font-bold text-green-600">0</p>
+                    </div>
+                </section>
+
+                <!-- Filter -->
+                <section class="mb-6 animate-fade-in-up opacity-0 stagger-4">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterAdminStories('all')" class="admin-filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300" data-filter="all">
+                            Semua
+                        </button>
+                        <button onclick="filterAdminStories('pending')" class="admin-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400" data-filter="pending">
+                            Pending
+                        </button>
+                        <button onclick="filterAdminStories('processing')" class="admin-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400" data-filter="processing">
+                            Diproses
+                        </button>
+                        <button onclick="filterAdminStories('completed')" class="admin-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400" data-filter="completed">
+                            Selesai
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Stories Table -->
+                <section class="glass-card rounded-2xl overflow-hidden animate-fade-in-up opacity-0 stagger-5">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-gray-800/50">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Judul</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden sm:table-cell">Pengirim</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider hidden md:table-cell">Kategori</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Aksi</th>
+                                </tr>
+                            </thead>
+      <tbody id="admin-stories-table" class="divide-y divide-gray-100 dark:divide-gray-800">
+                                <!-- Stories will be rendered here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="admin-no-stories" class="p-8 text-center hidden">
+                        <p class="text-gray-500 dark:text-gray-400">Belum ada cerita dari peserta</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Admin Story Detail -->
+        <div id="admin-detail-page" class="page min-h-screen">
+            <header class="glass sticky top-0 z-50 px-4 py-3">
+                <div class="max-w-4xl mx-auto flex items-center gap-4">
+                    <button onclick="goToAdminDashboard()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </button>
+                    <h1 class="font-display font-bold text-lg text-gray-900 dark:text-white">Detail Cerita</h1>
+                </div>
+            </header>
+
+            <main class="max-w-4xl mx-auto px-4 py-8">
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <!-- Story Content -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="glass-card rounded-2xl p-6 animate-fade-in-up opacity-0">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h2 id="admin-detail-title" class="font-display text-xl font-bold text-gray-900 dark:text-white mb-2"></h2>
+                                    <div class="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
+                                        <span id="admin-detail-category" class="px-2 py-1 rounded-lg bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300"></span>
+                                        <span id="admin-detail-author"></span>
+                                    </div>
+                                </div>
+                                <span id="admin-detail-status" class="text-xs px-3 py-1 rounded-full text-white"></span>
+                            </div>
+                            <p id="admin-detail-content" class="text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap"></p>
+                        </div>
+
+                        <!-- Conversation -->
+                        <div class="glass-card rounded-2xl p-6 animate-fade-in-up opacity-0 stagger-1">
+                            <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-4">Percakapan</h3>
+                            <div id="admin-chat-messages" class="space-y-4 max-h-96 overflow-y-auto">
+                                <!-- Messages will be rendered here -->
+                            </div>
+                        </div>
+
+      <!-- Admin Reply -->
+                        <div class="glass-card rounded-2xl p-6 animate-fade-in-up opacity-0 stagger-2">
+                            <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-4">Kirim Balasan</h3>
+                            <form onsubmit="sendAdminReply(event)">
+                                <textarea id="admin-reply-input" rows="4"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-gray-800/50 transition-all resize-none mb-4"
+                                    placeholder="Tulis balasan dengan penuh empati..."></textarea>
+                                <button type="submit" class="btn-primary px-6 py-3 rounded-xl text-white font-medium">
+                                    Kirim Balasan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <div class="glass-card rounded-2xl p-6 animate-fade-in-up opacity-0 stagger-3">
+                            <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-4">Ubah Status</h3>
+                            <div class="space-y-2">
+                                <button onclick="updateStoryStatus('pending')" class="w-full px-4 py-3 rounded-xl text-left text-sm font-medium bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/30 transition-colors">
+                                    Pending
+                                </button>
+                                <button onclick="updateStoryStatus('processing')" class="w-full px-4 py-3 rounded-xl text-left text-sm font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors">
+                                    Diproses
+                                </button>
+                                <button onclick="updateStoryStatus('completed')" class="w-full px-4 py-3 rounded-xl text-left text-sm font-medium bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors">
+                                    Selesai
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================
+        // DATA STORE (Using localStorage)
+        // ============================================
+        
+        const ADMIN_EMAIL = 'tipitaka49@gmail.com';
+        const ADMIN_PASSWORD = 'CURHATWITHAHMAD';
+        
+        // Initialize storage
+        function initStorage() {
+          if (!localStorage.getItem('amancrita_users')) {
+                localStorage.setItem('amancrita_users', JSON.stringify([]));
+            }
+            if (!localStorage.getItem('amancrita_stories')) {
+                localStorage.setItem('amancrita_stories', JSON.stringify([]));
+            }
+            
+            // Create admin account if not exists
+            const users = JSON.parse(localStorage.getItem('amancrita_users'));
+            const adminExists = users.find(u => u.email === ADMIN_EMAIL);
+            if (!adminExists) {
+                users.push({
+                    id: 'admin_001',
+                    name: 'Admin Konselor',
+                    email: ADMIN_EMAIL,
+                    password: ADMIN_PASSWORD,
+                    role: 'admin',
+                    createdAt: new Date().toISOString()
+                });
+                localStorage.setItem('amancrita_users', JSON.stringify(users));
+            }
+        }
+        
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        
+        let currentUser = null;
+        let currentStoryId = null;
+        let adminFilter = 'all';
+        
+        // ============================================
+        // AI RESPONSES
+        // ============================================
+        
+        const aiResponses = {
+            greeting: [
+                "Terima kasih sudah berbagi cerita. Aku di sini untuk mendengarkan kamu tanpa menghakimi. Ceritamu sangat berarti, dan aku menghargai keberanianmu untuk membuka hati.",
+                "Hai, terima kasih sudah mau berbagi. Kadang hanya dengan menuliskan apa yang kita rasakan, beban di hati sudah terasa lebih ringan. Aku di sini untuk mendengarkan.",
+                "Aku membaca ceritamu dengan saksama. Terima kasih sudah mempercayai ruang ini. Tidak mudah untuk membuka diri, dan aku bangga dengan langkahmu hari ini."
+            ],
+            empathy: [
+                "Aku bisa merasakan betapa beratnya apa yang kamu alami. Perasaanmu itu valid, dan tidak ada yang salah dengan merasa seperti itu. Kamu tidak sendirian dalam ini.",
+                "Mendengar ceritamu, aku bisa bayangkan betapa sulitnya situasi yang kamu hadapi. Aku ingin kamu tahu bahwa perasaanmu itu wajar dan boleh dirasakan.",
+                "Terima kasih sudah membagikan ini padaku. Aku paham bahwa situasi seperti ini bisa membuat siapa saja merasa kewalahan. Kamu kuat karena sudah bertahan sampai sekarang."
+            ],
+            support: [
+              "Ingat, kamu tidak harus menghadapi ini sendirian. Ada orang-orang yang peduli denganmu, termasuk aku di sini. Apa yang kamu rasakan itu penting dan berharga.",
+                "Setiap langkah kecil yang kamu ambil untuk menghadapi masalahmu sudah merupakan kemajuan. Kamu lebih kuat dari yang kamu pikirkan.",
+                "Kadang, hal-hal yang kita pikirkan sebagai kelemahan sebenarnya adalah bentuk kekuatan. Kamu sudah berusaha, dan itu sudah sangat baik."
+            ],
+            encouragement: [
+                "Aku percaya kamu bisa melewati ini. Tidak harus hari ini, tidak harus besok, tapi pelan-pelan kamu akan menemukan jalannya. Satu langkah pada satu waktu.",
+                "Masa depanmu tidak ditentukan oleh satu momen sulit ini. Kamu memiliki kemampuan untuk berubah dan tumbuh dari pengalaman ini.",
+                "Jangan lupa untuk tetap peduli pada dirimu sendiri di tengah semua ini. Istirahat itu bukan kemalasan, tapi bagian dari proses penyembuhan."
+            ]
+        };
+        
+        function generateAIResponse(storyContent) {
+            const responses = [];
+            const content = storyContent.toLowerCase();
+            
+            // Add greeting
+            responses.push(aiResponses.greeting[Math.floor(Math.random() * aiResponses.greeting.length)]);
+            
+            // Add empathy based on content
+            if (content.includes('sedih') || content.includes('menangis') || content.includes('sakit') || content.includes('kecewa')) {
+                responses.push(aiResponses.empathy[Math.floor(Math.random() * aiResponses.empathy.length)]);
+            }
+            
+            // Add support
+            if (content.includes('sendirian') || content.includes('kesepian') || content.includes('tidak ada') || content.includes('bingung')) {
+                responses.push(aiResponses.support[Math.floor(Math.random() * aiResponses.support.length)]);
+            }
+            
+            // Add encouragement
+            responses.push(aiResponses.encouragement[Math.floor(Math.random() * aiResponses.encouragement.length)]);
+            
+            return responses.join('\n\n');
+        }
+        
+        // ============================================
+        // AUTH FUNCTIONS
+        // ============================================
+        
+        function switchAuthTab(tab) {
+            const loginTab = document.getElementById('login-tab');
+            const registerTab = document.getElementById('register-tab');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            
+            if (tab === 'login') {
+loginTab.classList.add('bg-white', 'dark:bg-gray-700', 'text-primary-700', 'dark:text-white', 'shadow-sm');
+                loginTab.classList.remove('text-gray-500', 'dark:text-gray-400');
+                registerTab.classList.remove('bg-white', 'dark:bg-gray-700', 'text-primary-700', 'dark:text-white', 'shadow-sm');
+                registerTab.classList.add('text-gray-500', 'dark:text-gray-400');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+            } else {
+                registerTab.classList.add('bg-white', 'dark:bg-gray-700', 'text-primary-700', 'dark:text-white', 'shadow-sm');
+                registerTab.classList.remove('text-gray-500', 'dark:text-gray-400');
+                loginTab.classList.remove('bg-white', 'dark:bg-gray-700', 'text-primary-700', 'dark:text-white', 'shadow-sm');
+                loginTab.classList.add('text-gray-500', 'dark:text-gray-400');
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const errorEl = document.getElementById('auth-error');
+            
+            const users = JSON.parse(localStorage.getItem('amancrita_users'));
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('amancrita_currentUser', JSON.stringify(user));
+                
+                if (user.role === 'admin') {
+                    showPage('admin-dashboard');
+                    renderAdminDashboard();
+                } else {
+                    showPage('user-dashboard');
+                    renderUserDashboard();
+                }
+            } else {
+                errorEl.textContent = 'Email atau password salah';
+                errorEl.classList.remove('hidden');
+                setTimeout(() => errorEl.classList.add('hidden'), 3000);
+            }
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const errorEl = document.getElementById('auth-error');
+            
+            const users = JSON.parse(localStorage.getItem('amancrita_users'));
+            
+            if (users.find(u => u.email === email)) {
+                errorEl.textContent = 'Email sudah terdaftar';
+                errorEl.classList.remove('hidden');
+                setTimeout(() => errorEl.classList.add('hidden'), 3000);
+                return;
+            }
+            
+            const newUser = {
+                id: 'user_' + Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                role: 'peserta',
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('amancrita_users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('amancrita_currentUser', JSON.stringify(newUser));
+            
+            showPage('user-dashboard');
+            renderUserDashboard();
+        }
+        
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('amancrita_currentUser');
+            showPage('auth-page');
+        }
+        
+        // ============================================
+        // PAGE NAVIGATION
+        // ============================================
+        
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+function goToDashboard() {
+            if (currentUser.role === 'admin') {
+                showPage('admin-dashboard');
+                renderAdminDashboard();
+            } else {
+                showPage('user-dashboard');
+                renderUserDashboard();
+            }
+        }
+        
+        function goToAdminDashboard() {
+            showPage('admin-dashboard');
+            renderAdminDashboard();
+        }
+        
+        function showNewStoryForm() {
+            showPage('new-story-page');
+            document.getElementById('story-title').value = '';
+            document.getElementById('story-category').value = '';
+            document.getElementById('story-content').value = '';
+        }
+        
+        // ============================================
+        // STORY FUNCTIONS
+        // ============================================
+        
+        function submitStory(e) {
+            e.preventDefault();
+            const title = document.getElementById('story-title').value;
+            const category = document.getElementById('story-category').value;
+            const content = document.getElementById('story-content').value;
+            
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            
+            const newStory = {
+                id: 'story_' + Date.now(),
+                userId: currentUser.id,
+                userName: currentUser.name,
+                title: title,
+                category: category,
+                content: content,
+                status: 'pending',
+                messages: [],
+                createdAt: new Date().toISOString()
+            };
+            
+            stories.push(newStory);
+            localStorage.setItem('amancrita_stories', JSON.stringify(stories));
+            
+            // Generate AI response after a short delay
+            setTimeout(() => {
+              const aiResponse = generateAIResponse(content);
+                newStory.messages.push({
+                    id: 'msg_' + Date.now(),
+                    sender: 'ai',
+                    content: aiResponse,
+                    timestamp: new Date().toISOString()
+                });
+                newStory.status = 'processing';
+                localStorage.setItem('amancrita_stories', JSON.stringify(stories));
+            }, 1500);
+            
+            // Show chat page with the new story
+            currentStoryId = newStory.id;
+            showPage('chat-page');
+            renderChatPage(newStory);
+        }
+        
+        function openStory(storyId) {
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            const story = stories.find(s => s.id === storyId);
+            
+            if (story) {
+                currentStoryId = storyId;
+                showPage('chat-page');
+                renderChatPage(story);
+            }
+        }
+        
+        function openAdminStory(storyId) {
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            const story = stories.find(s => s.id === storyId);
+            
+            if (story) {
+                currentStoryId = storyId;
+                showPage('admin-detail-page');
+                renderAdminDetailPage(story);
+            }
+        }
+        
+        function sendReply(e) {
+            e.preventDefault();
+            const input = document.getElementById('reply-input');
+            const content = input.value.trim();
+            
+            if (!content) return;
+            
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            const story = stories.find(s => s.id === currentStoryId);
+            
+            if (story) {
+                story.messages.push({
+                    id: 'msg_' + Date.now(),
+                  sender: 'user',
+                    content: content,
+                    timestamp: new Date().toISOString()
+                });
+                
+                localStorage.setItem('amancrita_stories', JSON.stringify(stories));
+                input.value = '';
+                renderChatPage(story);
+                
+                // Simulate AI response to user reply
+                setTimeout(() => {
+                    const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+                    const story = stories.find(s => s.id === currentStoryId);
+                    if (story) {
+                        const followUpResponses = [
+                            "Terima kasih sudah menambahkan ceritamu. Aku terus di sini mendengarkan. Apa yang kamu rasakan sekarang setelah membagikannya?",
+                            "Aku mengerti. Kadang kita butuh waktu untuk memproses apa yang kita rasakan. Tidak ada yang terburu-buru, aku di sini untuk menemanimu.",
+                            "Poin yang kamu sampaikan itu penting. Aku menghargai kamu sudah mau berbagi lebih dalam. Bagaimana perasaanmu tentang hal itu?"
+                        ];
+                        story.messages.push({
+                            id: 'msg_' + Date.now(),
+                            sender: 'ai',
+                            content: followUpResponses[Math.floor(Math.random() * followUpResponses.length)],
+                            timestamp: new Date().toISOString()
+                        });
+                        localStorage.setItem('amancrita_stories', JSON.stringify(stories));
+                        renderChatPage(story);
+                    }
+                }, 2000);
+            }
+        }
+        
+        function sendAdminReply(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-reply-input');
+            const content = input.value.trim();
+            
+            if (!content) return;
+            
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            const story = stories.find(s => s.id === currentStoryId);
+            
+            if (story) {
+                story.messages.push({
+                    id: 'msg_' + Date.now(),
+                    sender: 'admin',
+                    content: content,
+                    timestamp: new Date().toISOString()
+                });
+
+if (story.status === 'pending') {
+                    story.status = 'processing';
+                }
+                
+                localStorage.setItem('amancrita_stories', JSON.stringify(stories));
+                input.value = '';
+                renderAdminDetailPage(story);
+                updateAdminStats();
+            }
+        }
+        
+        function updateStoryStatus(status) {
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            const story = stories.find(s => s.id === currentStoryId);
+            
+            if (story) {
+                story.status = status;
+                localStorage.setItem('amancrita_stories', JSON.stringify(stories));
+                renderAdminDetailPage(story);
+                updateAdminStats();
+            }
+        }
+        
+        // ============================================
+        // RENDER FUNCTIONS
+        // ============================================
+        
+        function renderUserDashboard() {
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            const userStories = stories.filter(s => s.userId === currentUser.id);
+            
+            // Update welcome
+            document.getElementById('user-name-display').textContent = currentUser.name.split(' ')[0] + ' ';
+            
+            // Update counts
+            const completed = userStories.filter(s => s.status === 'completed').length;
+            const processing = userStories.filter(s => s.status === 'processing').length;
+            document.getElementById('completed-count').textContent = completed;
+            document.getElementById('processing-count').textContent = processing;
+            
+            // Render stories
+            const storiesList = document.getElementById('stories-list');
+            const noStories = document.getElementById('no-stories');
+            
+            if (userStories.length === 0) {
+                storiesList.innerHTML = '';
+                noStories.classList.remove('hidden');
+            } else {
+noStories.classList.add('hidden');
+                storiesList.innerHTML = userStories.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(story => `
+                    <div onclick="openStory('${story.id}')" class="glass-card story-card rounded-2xl p-5 cursor-pointer">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="font-display font-semibold text-gray-900 dark:text-white mb-1">${escapeHtml(story.title)}</h3>
+                                <span class="text-xs px-2 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">${getCategoryLabel(story.category)}</span>
+                            </div>
+                            <span class="status-${story.status} text-xs px-3 py-1 rounded-full text-white font-medium">${getStatusLabel(story.status)}</span>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">${escapeHtml(story.content.substring(0, 150))}...</p>
+                        <p class="text-xs text-gray-400 mt-3">${formatDate(story.createdAt)}</p>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        function renderChatPage(story) {
+            document.getElementById('chat-title').textContent = story.title;
+            
+            const statusEl = document.getElementById('chat-status');
+            statusEl.textContent = getStatusLabel(story.status);
+            statusEl.className = 'text-xs px-2 py-0.5 rounded-full text-white status-' + story.status;
+            
+            const messagesEl = document.getElementById('chat-messages');
+            
+            // Story content as first message
+            let messagesHtml = `
+                <div class="animate-fade-in-up opacity-0">
+                    <div class="chat-bubble-user p-4 text-white max-w-[85%] sm:max-w-[70%] ml-auto">
+                        <p class="whitespace-pre-wrap">${escapeHtml(story.content)}</p>
+                        <p class="text-xs text-white/70 mt-2">${formatDate(story.createdAt)}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Add conversation messages
+            story.messages.forEach((msg, index) => {
+                if (msg.sender === 'user') {
+                    messagesHtml += `
+                        <div class="animate-fade-in-up opacity-0" style="animation-delay: ${index * 0.1}s">
+                            <div class="chat-bubble-user p-4 text-white max-w-[85%] sm:max-w-[70%] ml-auto">
+                                <p class="whitespace-pre-wrap">${escapeHtml(msg.content)}</p>
+                                <p class="text-xs text-white/70 mt-2">${formatDate(msg.timestamp)}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    messagesHtml += `
+<div class="animate-fade-in-up opacity-0" style="animation-delay: ${index * 0.1}s">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary-500 to-accent-600 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="chat-bubble-ai p-4 max-w-[85%] sm:max-w-[70%] border border-gray-100 dark:border-gray-700">
+                                    <p class="whitespace-pre-wrap text-gray-800 dark:text-gray-200">${escapeHtml(msg.content)}</p>
+                                    <p class="text-xs text-gray-400 mt-2">${formatDate(msg.timestamp)}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            messagesEl.innerHTML = messagesHtml;
+            
+            // Scroll to bottom
+            const container = document.getElementById('chat-messages-container');
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function renderAdminDashboard() {
+            updateAdminStats();
+            filterAdminStories(adminFilter);
+        }
+        
+        function updateAdminStats() {
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            
+            document.getElementById('admin-total').textContent = stories.length;
+            document.getElementById('admin-pending').textContent = stories.filter(s => s.status === 'pending').length;
+            document.getElementById('admin-processing').textContent = stories.filter(s => s.status === 'processing').length;
+            document.getElementById('admin-completed').textContent = stories.filter(s => s.status === 'completed').length;
+        }
+        
+        function filterAdminStories(filter) {
+            adminFilter = filter;
+            
+            // Update filter buttons
+            document.querySelectorAll('.admin-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.classList.add('bg-primary-100', 'dark:bg-primary-900/50', 'text-primary-700', 'dark:text-primary-300');
+                    btn.classList.remove('bg-gray-100', 'dark:bg-gray-800', 'text-gray-600', 'dark:text-gray-400');
+                } else {
+                    btn.classList.remove('bg-primary-100', 'dark:bg-primary-900/50', 'text-primary-700', 'dark:text-primary-300');
+                    btn.classList.add('bg-gray-100', 'dark:bg-gray-800', 'text-gray-600', 'dark:text-gray-400');
+                }
+            });
+
+// Render filtered stories
+            const stories = JSON.parse(localStorage.getItem('amancrita_stories'));
+            const filteredStories = filter === 'all' ? stories : stories.filter(s => s.status === filter);
+            
+            const tableEl = document.getElementById('admin-stories-table');
+            const noStoriesEl = document.getElementById('admin-no-stories');
+            
+            if (filteredStories.length === 0) {
+                tableEl.innerHTML = '';
+                noStoriesEl.classList.remove('hidden');
+            } else {
+                noStoriesEl.classList.add('hidden');
+                tableEl.innerHTML = filteredStories.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(story => `
+                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                        <td class="px-6 py-4">
+                            <div class="font-medium text-gray-900 dark:text-white">${escapeHtml(story.title)}</div>
+                        </td>
+                        <td class="px-6 py-4 hidden sm:table-cell">
+                            <div class="text-gray-600 dark:text-gray-400">${escapeHtml(story.userName)}</div>
+                        </td>
+                        <td class="px-6 py-4 hidden md:table-cell">
+                            <span class="text-xs px-2 py-1 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400">${getCategoryLabel(story.category)}</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="status-${story.status} text-xs px-3 py-1 rounded-full text-white font-medium">${getStatusLabel(story.status)}</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <button onclick="openAdminStory('${story.id}')" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-colors">
+                                Lihat
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+        
+        function renderAdminDetailPage(story) {
+            document.getElementById('admin-detail-title').textContent = story.title;
+            document.getElementById('admin-detail-category').textContent = getCategoryLabel(story.category);
+            document.getElementById('admin-detail-author').textContent = 'Oleh: ' + story.userName;
+            document.getElementById('admin-detail-content').textContent = story.content;
+            
+            const statusEl = document.getElementById('admin-detail-status');
+            statusEl.textContent = getStatusLabel(story.status);
+            statusEl.className = 'text-xs px-3 py-1 rounded-full text-white status-' + story.status;
+            
+            // Render messages
+            const messagesEl = document.getElementById('admin-chat-messages');
+            let messagesHtml = '';
+            
+            story.messages.forEach((msg, index) => {
+              if (msg.sender === 'user') {
+                    messagesHtml += `
+                        <div class="flex justify-end">
+                            <div class="chat-bubble-user p-3 text-white max-w-[80%]">
+                                <p class="text-sm whitespace-pre-wrap">${escapeHtml(msg.content)}</p>
+                                <p class="text-xs text-white/70 mt-1">${formatDate(msg.timestamp)}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    messagesHtml += `
+                        <div class="flex justify-start">
+                            <div class="chat-bubble-ai p-3 max-w-[80%] border border-gray-100 dark:border-gray-700">
+                                <p class="text-sm whitespace-pre-wrap text-gray-800 dark:text-gray-200">${escapeHtml(msg.content)}</p>
+                                <p class="text-xs text-gray-400 mt-1">${msg.sender === 'ai' ? 'AI Response' : 'Admin'} - ${formatDate(msg.timestamp)}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            messagesEl.innerHTML = messagesHtml || '<p class="text-gray-500 dark:text-gray-400 text-center">Belum ada percakapan</p>';
+        }
+        
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function getCategoryLabel(category) {
+            const labels = {
+                'sekolah': 'Sekolah',
+                'keluarga': 'Keluarga',
+                'pertemanan': 'Pertemanan',
+                'lainnya': 'Lainnya'
+            };
+            return labels[category] || category;
+        }
+        
+        function getStatusLabel(status) {
+            const labels = {
+                'pending': 'Pending',
+                'processing': 'Diproses',
+                'completed': 'Selesai'
+            };
+            return labels[status] || status;
+}
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // ============================================
+        // DARK MODE
+        // ============================================
+        
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+        }
+        
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        
+        function init() {
+            initStorage();
+            
+            // Check dark mode preference
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.documentElement.classList.add('dark');
+            }
+            
+            // Check if user is logged in
+            const savedUser = localStorage.getItem('amancrita_currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                if (currentUser.role === 'admin') {
+                    showPage('admin-dashboard');
+                    renderAdminDashboard();
+                } else {
+                    showPage('user-dashboard');
+                    renderUserDashboard();
+                }
+            }
+            
+            // Trigger animations
+            setTimeout(() => {
+              document.querySelectorAll('.animate-fade-in-up, .opacity-0').forEach(el => {
+                    el.style.opacity = '';
+                });
+            }, 100);
+        }
+        
+        // Run initialization
+        init();
+    </script>
+</body>
+</html>
